@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #02060b;
+  --bg-panel: #06121e;
+  --bg-panel-deep: #040c15;
+  --bg-elevated: #0b2236;
+  --mint-core: #4fffe0;
+  --mint-glow: #8affec;
+  --cyan-hyper: #22d3ee;
+  --blue-pulse: #0ea5e9;
+  --blue-cobalt: #2563eb;
+  --blue-deep: #12324f;
+  --blue-grid: #0b2033;
+  --text-main: #e4fbff;
+  --text-muted: #82b8d1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-void);
+    color: var(--text-main);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-main);
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(79, 255, 224, 0.25);
+    color: #b8fff3;
+  }
+}
+
+/* Tipografía Pixel Art */
+.font-pixel {
+  font-family: var(--font-pixel), monospace;
+  letter-spacing: 0.04em;
+}
+
+.font-terminal {
+  font-family: var(--font-vt323), var(--font-mono), monospace;
+}
+
+/* Marco Pixel Art 8-bit / 16-bit con esquinas escalonadas */
+.pixel-panel {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 20, 34, 0.88) 0%,
+    rgba(4, 12, 21, 0.94) 100%
+  );
+  border: 2px solid var(--blue-deep);
+  box-shadow:
+    0 0 0 2px #02060b,
+    0 0 0 4px rgba(34, 211, 238, 0.22),
+    inset 0 0 24px rgba(14, 165, 233, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.pixel-panel-mint {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(7, 29, 44, 0.9) 0%,
+    rgba(4, 14, 25, 0.95) 60%,
+    rgba(6, 36, 46, 0.9) 100%
+  );
+  border: 2px solid rgba(79, 255, 224, 0.65);
+  box-shadow:
+    0 0 0 2px #02060b,
+    0 0 0 4px rgba(79, 255, 224, 0.22),
+    inset 0 0 32px rgba(79, 255, 224, 0.09),
+    0 0 30px rgba(79, 255, 224, 0.12);
+}
+
+.pixel-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--mint-core);
+  background: rgba(79, 255, 224, 0.12);
+  color: var(--mint-glow);
+  box-shadow:
+    3px 3px 0 0 rgba(14, 165, 233, 0.55),
+    0 0 18px rgba(79, 255, 224, 0.16);
+  transition:
+    transform 120ms steps(2),
+    box-shadow 120ms steps(2),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.pixel-btn:hover {
+  background: rgba(79, 255, 224, 0.22);
+  color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow:
+    4px 4px 0 0 rgba(79, 255, 224, 0.7),
+    0 0 26px rgba(79, 255, 224, 0.3);
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 rgba(79, 255, 224, 0.6);
+}
+
+.pixel-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid rgba(34, 211, 238, 0.5);
+  background: rgba(6, 20, 34, 0.85);
+  color: #a5e8ff;
+  box-shadow: 3px 3px 0 0 rgba(18, 50, 79, 0.9);
+  transition:
+    transform 120ms steps(2),
+    box-shadow 120ms steps(2),
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.pixel-btn-secondary:hover {
+  border-color: var(--mint-core);
+  color: var(--mint-glow);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 rgba(34, 211, 238, 0.45);
+}
+
+/* Brillo holográfico texto */
+.holo-text-glow {
+  text-shadow:
+    0 0 12px rgba(79, 255, 224, 0.45),
+    0 0 28px rgba(14, 165, 233, 0.35),
+    3px 3px 0 rgba(6, 26, 46, 0.95);
+}
+
+/* Scanlines CRT opcionales */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(79, 255, 224, 0.03) 0px,
+    rgba(79, 255, 224, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Grilla pixelada sutil */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Proyección holográfica Star Wars sobre la foto real */
+.holo-photo-projection {
+  filter: url(#starwars-mint-holo) contrast(1.12) brightness(1.06);
+  image-rendering: pixelated;
+}
+
+.holo-photo-clear {
+  filter: saturate(0.85) contrast(1.06) brightness(1.02)
+    drop-shadow(0 0 14px rgba(79, 255, 224, 0.35));
+}
+
+/* Animaciones retro */
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes holoScanBeam {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+@keyframes holoFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes holoFlicker {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.86;
+  }
+  98% {
+    opacity: 0.98;
+  }
+  99% {
+    opacity: 0.9;
+  }
+}
+
+.animate-blink {
+  animation: blinkCursor 1s steps(1) infinite;
+}
+
+.animate-holo-scan {
+  animation: holoScanBeam 4.2s linear infinite;
+}
+
+.animate-holo-float {
+  animation: holoFloat 3.6s ease-in-out infinite;
+}
+
+.animate-holo-flicker {
+  animation: holoFlicker 7s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-blink,
+  .animate-holo-scan,
+  .animate-holo-float,
+  .animate-holo-flicker {
+    animation: none !important;
+  }
+}
