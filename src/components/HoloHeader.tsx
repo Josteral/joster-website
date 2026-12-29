@@ -44,6 +44,12 @@ export function HoloHeader({
             [INICIO]
           </a>
           <a
+            href="#proyectos"
+            className="font-pixel transition-colors hover:text-[#4fffe0]"
+          >
+            [PROYECTOS]
+          </a>
+          <a
             href="#sobre-mi"
             className="font-pixel transition-colors hover:text-[#4fffe0]"
           >

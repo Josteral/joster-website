@@ -235,3 +235,44 @@ export function PixelSocialIcon({
     </svg>
   );
 }
+
+/**
+ * Droide / Agente IA retro en Pixel Art 16x16 para el proyecto Rapidito.
+ */
+export function PixelDroidBot({ className = "w-11 h-11" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      shapeRendering="crispEdges"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Antena luminosa */}
+      <rect x="7" y="1" width="2" height="1" fill="#8affec" />
+      <rect x="7" y="2" width="2" height="2" fill="#22d3ee" />
+      {/* Señal inalámbrica lateral */}
+      <rect x="4" y="1" width="1" height="1" fill="#4fffe0" opacity="0.7" />
+      <rect x="11" y="1" width="1" height="1" fill="#4fffe0" opacity="0.7" />
+
+      {/* Cabeza del droide */}
+      <rect x="3" y="4" width="10" height="1" fill="#4fffe0" />
+      <rect x="2" y="5" width="12" height="6" fill="#0b253d" />
+      <rect x="2" y="5" width="1" height="6" fill="#22d3ee" />
+      <rect x="13" y="5" width="1" height="6" fill="#22d3ee" />
+      <rect x="3" y="11" width="10" height="1" fill="#0ea5e9" />
+
+      {/* Visor oscuro */}
+      <rect x="4" y="6" width="8" height="4" fill="#020810" />
+      {/* Ojos LED azul menta */}
+      <rect x="5" y="7" width="2" height="2" fill="#4fffe0" />
+      <rect x="9" y="7" width="2" height="2" fill="#4fffe0" />
+      <rect x="5" y="7" width="1" height="1" fill="#e6fffa" />
+      <rect x="9" y="7" width="1" height="1" fill="#e6fffa" />
+
+      {/* Base / cuerpo con rayo de energía */}
+      <rect x="5" y="12" width="6" height="2" fill="#0f2c48" />
+      <rect x="6" y="12" width="4" height="1" fill="#22d3ee" />
+      <rect x="4" y="14" width="8" height="1" fill="#184770" />
+    </svg>
+  );
+}

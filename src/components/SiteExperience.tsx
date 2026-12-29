@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MatrixStarfieldCanvas } from "./MatrixStarfieldCanvas";
 import { HoloHeader } from "./HoloHeader";
 import { HeroSection } from "./HeroSection";
+import { ProjectsSection } from "./ProjectsSection";
 import { AboutSection } from "./AboutSection";
 import { Footer } from "./Footer";
 
@@ -40,6 +41,7 @@ export function SiteExperience() {
         />
         <main className="flex-1">
           <HeroSection />
+          <ProjectsSection />
           <AboutSection
             hyperdrive={hyperdrive}
             onToggleHyperdrive={() => setHyperdrive((prev) => !prev)}

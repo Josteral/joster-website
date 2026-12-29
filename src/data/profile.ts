@@ -14,6 +14,70 @@ export interface ProfileModule {
   level: number;
 }
 
+export interface ProjectHighlight {
+  title: string;
+  description: string;
+}
+
+export interface ProjectItem {
+  code: string;
+  name: string;
+  status: string;
+  subtitle: string;
+  summary: string;
+  highlights: ProjectHighlight[];
+  stack: string[];
+  liveUrl: string;
+  appUrl?: string;
+  domainLabel: string;
+}
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    code: "PRJ-01",
+    name: "Rapidito",
+    status: "EN PRODUCCIÓN",
+    subtitle: "Agente de IA Multi-Tenant para Chats y Ventas de Negocios",
+    summary:
+      "Plataforma SaaS que desarrollé para ayudar a comercios a atender automáticamente mensajes directos y comentarios en Instagram y Facebook Messenger, cotizar productos o servicios, gestionar pedidos y recibir alertas en tiempo real por Telegram.",
+    highlights: [
+      {
+        title: "IA Multimodal en Chats",
+        description:
+          "Interpreta texto, notas de voz e imágenes/comprobantes para consultar catálogo, cotizar y registrar pedidos automáticamente.",
+      },
+      {
+        title: "Meta + Convivencia Humana",
+        description:
+          "Conexión oficial con Instagram DM, Messenger y comentarios en posts/Reels, pausando el agente cuando responde una persona.",
+      },
+      {
+        title: "Catálogo, Cobros y Telegram",
+        description:
+          "Catálogo universal de productos o servicios, métodos de cobro por comercio (con cálculo a tasa BCV) y notificaciones al instante.",
+      },
+      {
+        title: "SaaS Multi-Tenant & Seguridad",
+        description:
+          "Aislamiento por negocio en PostgreSQL (RLS), verificación de correo, 2FA opcional y credenciales protegidas.",
+      },
+    ],
+    stack: [
+      "Next.js 16",
+      "TypeScript",
+      "Supabase",
+      "Vercel AI SDK",
+      "Google Gemini",
+      "Meta Graph API",
+      "Telegram API",
+      "Resend",
+    ],
+    liveUrl: "https://bot.joster.site/inicio",
+    appUrl: "https://bot.joster.site",
+    domainLabel: "bot.joster.site",
+  },
+];
+
 export const PROFILE = {
   name: "José Terán",
   alias: "Joster",

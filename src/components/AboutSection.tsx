@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { PROFILE } from "@/data/profile";
+import { PROFILE, PROJECTS } from "@/data/profile";
 import { PixelHolocron, PixelStarfighter } from "./PixelArt";
 
 interface AboutSectionProps {
@@ -17,6 +17,7 @@ interface TerminalLine {
 
 const QUICK_COMMANDS = [
   "help",
+  "rapidito",
   "whoami",
   "theoideas",
   "josue",
@@ -74,6 +75,7 @@ export function AboutSection({
     switch (cmd) {
       case "help":
         push("Comandos disponibles:", "accent");
+        push("  rapidito    → Ver mi proyecto SaaS Rapidito");
         push("  whoami      → Resumen del operador");
         push("  theoideas   → Mi rol actual en TI y desarrollo");
         push("  josue       → Mostrar escritura Josué 1:9");
@@ -81,6 +83,16 @@ export function AboutSection({
         push("  hyperdrive  → Activar/desactivar salto al hiperespacio");
         push("  clear       → Limpiar pantalla");
         break;
+      case "rapidito":
+      case "proyectos": {
+        const rapidito = PROJECTS[0];
+        push(`${rapidito.name} — ${rapidito.subtitle}`, "accent");
+        push(
+          "Agente de IA multimodal multi-tenant para Instagram DM, Messenger y comentarios, con catálogo, cobros (tasa BCV) y alertas en Telegram."
+        );
+        push(`Web en vivo → ${rapidito.liveUrl}`);
+        break;
+      }
       case "whoami":
         push("José Terán (Joster) — Estudiante de Informática.", "accent");
         push(
@@ -142,7 +154,7 @@ export function AboutSection({
           <PixelStarfighter className="h-5 w-9 shrink-0" />
           <div>
             <p className="text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase">
-              // ARCHIVO PERSONAL :: SECTOR 01
+              // ARCHIVO PERSONAL :: SECTOR 02
             </p>
             <h2 className="font-pixel text-2xl text-[#e6fffa] sm:text-3xl">
               SOBRE MÍ

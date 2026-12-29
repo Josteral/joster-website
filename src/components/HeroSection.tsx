@@ -48,17 +48,23 @@ export function HeroSection() {
           {/* Acciones principales */}
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <a
-              href="#sobre-mi"
+              href="#proyectos"
               className="pixel-btn font-pixel px-5 py-3 text-xs sm:text-sm"
             >
-              <span>EXPLORAR DOSSIER</span>
+              <span>VER PROYECTOS</span>
               <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="#sobre-mi"
+              className="pixel-btn-secondary font-pixel px-5 py-3 text-xs sm:text-sm"
+            >
+              <span>SOBRE MÍ</span>
             </a>
             <a
               href="#consola"
               className="pixel-btn-secondary font-pixel px-5 py-3 text-xs sm:text-sm"
             >
-              <span>ABRIR TERMINAL</span>
+              <span>TERMINAL</span>
               <span aria-hidden="true">&gt;_</span>
             </a>
           </div>
